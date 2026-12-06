@@ -20,4 +20,8 @@ public class ContaPoupanca extends Conta {
             registrar("RENDIMENTO", rendimento);
         }
     }
+
+    public double getTaxaRendimento() {
+        return taxaRendimento;
+    }
 }

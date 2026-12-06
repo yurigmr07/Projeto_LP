@@ -171,4 +171,31 @@ public class BancoImpl implements Banco {
     private String limpar(String texto) {
         return texto == null ? "" : texto.replace(";", ",");
     }
+
+
+    @Override
+    public List<Transacao> obterTransacoesDoCliente(String cpf) throws BancoException {
+        List<Transacao> resultado = new ArrayList<>();
+        boolean achou = false;
+        for (Conta c : contas) {
+            if (c.getTitular().getCpf().equals(cpf)) {   // o cliente pode ter mais de uma conta
+                achou = true;
+                resultado.addAll(c.getTransacoes());
+            }
+        }
+        if (!achou) {
+            throw new BancoException("Nenhum cliente com o CPF " + cpf + " encontrado.");
+        }
+        for (int i = 0; i < resultado.size() - 1; i++) {
+            for (int j = 0; j < resultado.size() - 1 - i; j++) {
+                Transacao atual = resultado.get(j);
+                Transacao proxima = resultado.get(j + 1);
+                if (atual.getDataHora().isAfter(proxima.getDataHora())) {
+                    resultado.set(j, proxima);       // troca de lugar
+                    resultado.set(j + 1, atual);
+                }
+            }
+        }
+        return resultado;
+    }
 }
