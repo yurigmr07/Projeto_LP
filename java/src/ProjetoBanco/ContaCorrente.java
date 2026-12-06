@@ -23,4 +23,8 @@ public class ContaCorrente extends Conta {
         saldo -= valor;
         registrar("SAQUE", valor);
     }
+
+    public double getLimite() {
+        return limite;
+    }
 }

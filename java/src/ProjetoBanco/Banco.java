@@ -25,4 +25,6 @@ public interface Banco {
     void carregar(String arquivo) throws IOException;
 
     void emitirExtrato(String num) throws BancoException;
+
+    List<Transacao> obterTransacoesDoCliente(String cpf) throws BancoException;
 }

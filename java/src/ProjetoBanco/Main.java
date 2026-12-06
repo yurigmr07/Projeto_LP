@@ -65,6 +65,9 @@ public class Main {
                     case 10:
                         renderJuros(banco);
                         break;
+                    case 11:
+                        listarTransacoesDoCliente(banco);
+                        break;
                     case 0:
                         banco.salvar(ARQUIVO);
                         System.out.println("Dados salvos. Até logo!");
@@ -92,6 +95,7 @@ public class Main {
         System.out.println(" 8 - Emitir extrato");
         System.out.println(" 9 - Salvar dados");
         System.out.println("10 - Render juros (poupança)");
+        System.out.println("11 - Transações de um cliente (CPF)");
         System.out.println(" 0 - Sair (salva automaticamente)");
     }
 
@@ -149,6 +153,18 @@ public class Main {
         for (Conta c : contas) {
             System.out.println(c);
         }
+    }
+
+    private static void listarTransacoesDoCliente(Banco banco) throws BancoException {
+        List<Transacao> lista = banco.obterTransacoesDoCliente(lerTexto("CPF do cliente: "));
+        if (lista.isEmpty()) {
+            System.out.println("O cliente ainda não fez nenhuma transação.");
+            return;
+        }
+        for (Transacao t : lista) {
+            System.out.println(t);
+        }
+        System.out.println("Total: " + lista.size() + " transação(ões).");
     }
 
     private static void renderJuros(Banco banco) throws BancoException {
