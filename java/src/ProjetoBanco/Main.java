@@ -75,6 +75,9 @@ public class Main {
                     default:
                         System.out.println("Opção inválida.");
                 }
+                if (opcao == 1 || opcao == 3 || opcao == 4 || opcao == 5 || opcao == 6 || opcao == 10) {
+                    banco.salvar(ARQUIVO);
+                }
             } catch (BancoException e) {
                 System.out.println("Erro: " + e.getMessage());
             } catch (IOException e) {
