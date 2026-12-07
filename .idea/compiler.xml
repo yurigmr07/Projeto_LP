@@ -9,5 +9,8 @@
         <module name="Projeto_LP" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="aulaPOO11Nov25_ayla" target="25" />
+    </bytecodeTargetLevel>
   </component>
 </project>

@@ -11,6 +11,8 @@ public class Cliente {
     private String telefone;
     private Endereco endereco;
 
+    // Cria o cliente com os dados informados; CPF e data de nascimento
+    // passam a ser imutáveis
     public Cliente(String nome, String cpf, LocalDate dataNascimento, String telefone, Endereco endereco) {
         this.nome = nome;
         this.cpf = cpf;
@@ -20,39 +22,47 @@ public class Cliente {
     }
 
 
+    // Retorna o nome do cliente
     public String getNome() {
         return nome;
     }
 
+    // Altera o nome do cliente
     public void setNome(String nome) {
         this.nome = nome;
     }
 
+    // Retorna o CPF do cliente
     public String getCpf() {
         return cpf;
     }
 
+    // Retorna a data de nascimento do cliente
     public LocalDate getDataNascimento() {
         return dataNascimento;
     }
 
+    // Retorna o telefone do cliente
     public String getTelefone() {
         return telefone;
     }
 
+    // Altera o telefone do cliente
     public void setTelefone(String telefone) {
         this.telefone = telefone;
     }
 
+    // Retorna o endereço do cliente
     public Endereco getEndereco() {
         return endereco;
     }
 
+    // Altera o endereço do cliente
     public void setEndereco(Endereco endereco) {
         this.endereco = endereco;
     }
 
-    // Dois clientes são o mesmo se tiverem o mesmo CPF
+    // Compara dois clientes pelo CPF: CPFs iguais indicam o mesmo cliente
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -65,11 +75,13 @@ public class Cliente {
         return Objects.equals(cpf, outro.cpf);
     }
 
+    // Gera o hash a partir do CPF, coerente com o equals
     @Override
     public int hashCode() {
         return Objects.hash(cpf);
     }
 
+    // Retorna o nome e o CPF do cliente
     @Override
     public String toString() {
         return nome + " (CPF: " + cpf + ")";

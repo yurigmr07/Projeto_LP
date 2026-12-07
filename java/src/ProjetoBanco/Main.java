@@ -11,6 +11,8 @@ public class Main {
     private static final String ARQUIVO = "contas.txt";
     private static Scanner sc = new Scanner(System.in);
 
+    // Ponto de entrada: carrega os dados do arquivo, exibe o menu em loop e
+    // executa a opção escolhida, tratando erros de negócio e de arquivo
     public static void main(String[] args) {
         Banco banco = new BancoImpl();
 
@@ -83,6 +85,7 @@ public class Main {
         } while (opcao != 0);
     }
 
+    // Imprime na tela todas as opções disponíveis no caixa eletrônico
     private static void mostrarMenu() {
         System.out.println("\n===== CAIXA ELETRÔNICO =====");
         System.out.println(" 1 - Cadastrar conta");
@@ -99,6 +102,8 @@ public class Main {
         System.out.println(" 0 - Sair (salva automaticamente)");
     }
 
+    // Lê os dados do tipo, da conta, do titular e do endereço, cria a conta
+    // correspondente e a cadastra no banco
     private static void cadastrar(Banco banco) throws BancoException {
         int tipo = lerInt("Tipo (1 - Corrente, 2 - Poupança): ");
         if (tipo != 1 && tipo != 2) {
@@ -144,6 +149,7 @@ public class Main {
         System.out.println("Conta cadastrada.");
     }
 
+    // Lista no console todas as contas cadastradas ou avisa se não há nenhuma
     private static void listar(Banco banco) {
         List<Conta> contas = banco.listar();
         if (contas.isEmpty()) {
@@ -155,6 +161,8 @@ public class Main {
         }
     }
 
+    // Solicita o CPF e imprime todas as transações do cliente em ordem
+    // cronológica, ou avisa se ele ainda não movimentou nenhuma conta
     private static void listarTransacoesDoCliente(Banco banco) throws BancoException {
         List<Transacao> lista = banco.obterTransacoesDoCliente(lerTexto("CPF do cliente: "));
         if (lista.isEmpty()) {
@@ -167,6 +175,8 @@ public class Main {
         System.out.println("Total: " + lista.size() + " transação(ões).");
     }
 
+    // Pesquisa a conta e aplica os juros somente se ela for uma poupança;
+    // caso contrário, lança BancoException
     private static void renderJuros(Banco banco) throws BancoException {
         Conta conta = banco.pesquisar(lerTexto("Número da conta: "));
         if (conta instanceof ContaPoupanca) {
@@ -180,6 +190,8 @@ public class Main {
     // ---------- LEITURA DO TECLADO ----------
     // Lê sempre a linha inteira (evita o problema do nextInt() com nextLine())
 
+    // Lê um texto não vazio do teclado, trocando ";" por "," para preservar
+    // o formato do arquivo
     private static String lerTexto(String msg) {
         while (true) {
             System.out.print(msg);
@@ -191,6 +203,8 @@ public class Main {
         }
     }
 
+    // Lê um número inteiro do teclado, repetindo a leitura até o valor ser
+    // válido
     private static int lerInt(String msg) {
         while (true) {
             System.out.print(msg);
@@ -202,6 +216,8 @@ public class Main {
         }
     }
 
+    // Lê um número decimal do teclado, aceitando vírgula ou ponto como
+    // separador, e repete a leitura até o valor ser válido
     private static double lerDouble(String msg) {
         while (true) {
             System.out.print(msg);
@@ -213,6 +229,8 @@ public class Main {
         }
     }
 
+    // Lê uma data no formato dd/mm/aaaa do teclado, repetindo a leitura até
+    // a data ser válida
     private static LocalDate lerData(String msg) {
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         while (true) {

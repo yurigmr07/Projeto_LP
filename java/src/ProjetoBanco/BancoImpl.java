@@ -16,6 +16,7 @@ public class BancoImpl implements Banco {
 
     private List<Conta> contas = new ArrayList<>();
 
+    // Cadastra a conta na lista, rejeitando números de conta já existentes
     @Override
     public void cadastrar(Conta conta) throws BancoException {
         if (contas.contains(conta)) {   // usa o equals da Conta (compara pelo número)
@@ -24,6 +25,8 @@ public class BancoImpl implements Banco {
         contas.add(conta);
     }
 
+    // Pesquisa a conta pelo número e a retorna; lança BancoException se não
+    // for encontrada
     @Override
     public Conta pesquisar(String num) throws BancoException {
         Conta conta = buscar(num);
@@ -33,21 +36,26 @@ public class BancoImpl implements Banco {
         return conta;
     }
 
+    // Remove a conta com o número informado; lança BancoException se ela
+    // não existir
     @Override
     public void remover(String num) throws BancoException {
         contas.remove(pesquisar(num));
     }
 
+    // Localiza a conta pelo número e delega o depósito para ela
     @Override
     public void depositar(String num, double valor) throws BancoException {
         pesquisar(num).depositar(valor);
     }
 
+    // Localiza a conta pelo número e delega o saque para ela
     @Override
     public void sacar(String num, double valor) throws BancoException {
         pesquisar(num).sacar(valor);
     }
 
+    // Localiza as contas de origem e destino e delega a transferência entre elas
     @Override
     public void transferir(String origem, String destino, double valor) throws BancoException {
         Conta contaOrigem = pesquisar(origem);
@@ -55,11 +63,13 @@ public class BancoImpl implements Banco {
         contaOrigem.transferir(contaDestino, valor);
     }
 
+    // Retorna uma cópia da lista de contas, protegendo a lista interna
     @Override
     public List<Conta> listar() {
         return new ArrayList<>(contas);
     }
 
+    // Imprime no console o cabeçalho, as transações e o saldo atual da conta
     @Override
     public void emitirExtrato(String num) throws BancoException {
         Conta conta = pesquisar(num);
@@ -79,6 +89,8 @@ public class BancoImpl implements Banco {
     // CONTA;tipo;num;agencia;saldo;dataAbertura;limite ou taxa;cpf;nome;dataNasc;telefone;rua;numero;bairro;cidade;estado
     // TRANS;numDaConta;id;tipo;valor;dataHora
 
+    // Grava todas as contas e suas transações no arquivo, uma linha por
+    // conta (CONTA) e uma linha por transação (TRANS)
     @Override
     public void salvar(String arquivo) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(arquivo))) {
@@ -112,6 +124,8 @@ public class BancoImpl implements Banco {
         }
     }
 
+    // Lê o arquivo e reconstrói as contas e transações em memória; linhas
+    // inválidas são ignoradas e, se o arquivo não existir, nada é feito
     @Override
     public void carregar(String arquivo) throws IOException {
         File f = new File(arquivo);
@@ -167,12 +181,15 @@ public class BancoImpl implements Banco {
         return null;
     }
 
-    // Tira o ";" dos textos do arquivo
+    // Tira o ";" dos textos do arquivo, substituindo por vírgula para não
+    // quebrar o formato separado por ";"
     private String limpar(String texto) {
         return texto == null ? "" : texto.replace(";", ",");
     }
 
 
+    // Junta as transações de todas as contas do cliente com o CPF informado
+    // e as ordena da mais antiga para a mais recente (bubble sort)
     @Override
     public List<Transacao> obterTransacoesDoCliente(String cpf) throws BancoException {
         List<Transacao> resultado = new ArrayList<>();
