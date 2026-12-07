@@ -78,10 +78,12 @@ public class BancoImpl implements Banco {
 
     @Override
     public void salvar(String arquivo) throws IOException {
+        //abre escrita
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(arquivo))) {
             for (Conta c : contas) {
                 String tipo;
                 double extra;
+                //Descobrir o tipo da conta
                 if (c instanceof ContaCorrente) {
                     tipo = "CORRENTE";
                     extra = ((ContaCorrente) c).getLimite();
@@ -92,6 +94,7 @@ public class BancoImpl implements Banco {
                 Cliente cli = c.getTitular();
                 Endereco end = cli.getEndereco();
 
+                //Escrever a linha da conta
                 bw.write("CONTA;" + tipo + ";" + c.getNum() + ";" + limpar(c.getAgencia()) + ";"
                         + c.consultarSaldo() + ";" + c.getDataAbertura() + ";" + extra + ";"
                         + limpar(cli.getCpf()) + ";" + limpar(cli.getNome()) + ";"
@@ -100,6 +103,7 @@ public class BancoImpl implements Banco {
                         + limpar(end.getCidade()) + ";" + limpar(end.getEstado()));
                 bw.newLine();
 
+                //Escrever as transações da conta
                 for (Transacao t : c.getTransacoes()) {
                     bw.write("TRANS;" + c.getNum() + ";" + t.getId() + ";" + t.getTipo() + ";"
                             + t.getValor() + ";" + t.getDataHora());
@@ -111,17 +115,22 @@ public class BancoImpl implements Banco {
 
     @Override
     public void carregar(String arquivo) throws IOException {
+        //Verificar se o arquivo existe
         File f = new File(arquivo);
         if (!f.exists()) {
-            return;   // primeira execução: ainda não existe arquivo
+            return;
         }
+        //limpa
         contas.clear();
+        //Abre para leitura
         try (BufferedReader br = new BufferedReader(new FileReader(f))) {
             String linha;
+            //Ler linha e pega a proxima
             while ((linha = br.readLine()) != null) {
                 if (linha.trim().isEmpty()) {
                     continue;
                 }
+                //quebra linha dividindo cada atributo no toString
                 String[] p = linha.split(";", -1);
                 try {
                     if (p[0].equals("CONTA")) {
