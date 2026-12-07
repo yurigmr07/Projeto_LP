@@ -180,9 +180,6 @@ public class Main {
         }
     }
 
-    // ---------- LEITURA DO TECLADO ----------
-    // Lê sempre a linha inteira (evita o problema do nextInt() com nextLine())
-
     private static String lerTexto(String msg) {
         while (true) {
             System.out.print(msg);

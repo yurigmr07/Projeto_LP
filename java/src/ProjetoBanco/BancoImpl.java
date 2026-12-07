@@ -18,7 +18,7 @@ public class BancoImpl implements Banco {
 
     @Override
     public void cadastrar(Conta conta) throws BancoException {
-        if (contas.contains(conta)) {   // usa o equals da Conta (compara pelo número)
+        if (contas.contains(conta)) {   // usa o equals da Conta (compara pelo número) e verifica se um elemento existe
             throw new BancoException("Já existe uma conta com o número " + conta.getNum() + ".");
         }
         contas.add(conta);
@@ -52,6 +52,7 @@ public class BancoImpl implements Banco {
     public void transferir(String origem, String destino, double valor) throws BancoException {
         Conta contaOrigem = pesquisar(origem);
         Conta contaDestino = pesquisar(destino);
+        // chama o método transferir que está dentro da classe Conta
         contaOrigem.transferir(contaDestino, valor);
     }
 
@@ -73,11 +74,6 @@ public class BancoImpl implements Banco {
         }
         System.out.printf("Saldo atual: R$ %.2f%n", conta.consultarSaldo());
     }
-
-    // ---------- ARQUIVO ----------
-    // Formato (um registro por linha, campos separados por ";"):
-    // CONTA;tipo;num;agencia;saldo;dataAbertura;limite ou taxa;cpf;nome;dataNasc;telefone;rua;numero;bairro;cidade;estado
-    // TRANS;numDaConta;id;tipo;valor;dataHora
 
     @Override
     public void salvar(String arquivo) throws IOException {
