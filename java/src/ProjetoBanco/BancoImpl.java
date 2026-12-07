@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-// guarda as contas em um Array e grava/lê o arquivo
+
 public class BancoImpl implements Banco {
 
     private List<Conta> contas = new ArrayList<>();
