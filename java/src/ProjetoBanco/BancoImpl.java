@@ -18,7 +18,8 @@ public class BancoImpl implements Banco {
 
     @Override
     public void cadastrar(Conta conta) throws BancoException {
-        if (contas.contains(conta)) {   // usa o equals da Conta (compara pelo número) e verifica se um elemento existe
+//contains lista,que se apoia no equals da Conta (compara pelo número). Se existir elemento(existente) e número da conta igual, lança erro
+        if (contas.contains(conta)) {   
             throw new BancoException("Já existe uma conta com o número " + conta.getNum() + ".");
         }
         contas.add(conta);
